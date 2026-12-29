@@ -25,28 +25,23 @@
         </div>
 
         <!-- Google Drive 연결 / 저장 상태 -->
-        <button type="button" id="btn-drive" class="h-10 px-4 rounded-full inline-flex items-center gap-2 stitch-glass-trigger text-[12px] font-medium text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud</span>
-          <span id="drive-status" role="status">Connect Drive</span>
-        </button>
+        <div class="relative top-4 flex items-center gap-4">
+          <div id="drive-indicator" class="hidden items-center gap-1.5 text-[14px] font-medium text-air-muted dark:text-dark-air-muted" role="status">
+            <span id="drive-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true"></span>
+            <span id="drive-status"></span>
+          </div>
+          <button type="button" id="btn-drive" aria-label="Connect Drive" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-air-recessed dark:bg-dark-air-recessed border border-air-border/60 dark:border-dark-air-border text-air-muted dark:text-dark-air-muted hover:text-air-ink dark:hover:text-dark-air-ink transition-colors shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.6 3.4-5.8 7.5-5.8s7.5 2.2 7.5 5.8"/></svg>
+          </button>
+        </div>
       </header>
 
       <!-- Segmented Pill Slot (Tab) Strip + Right Top/Bottom Scroll Buttons -->
       <div class="pointer-events-auto relative shrink-0 flex items-center justify-between px-6 pb-3 bg-transparent">
         <div class="flex items-center gap-2 overflow-x-auto strip-scroll">
           <div id="slot-tabs-list" class="relative inline-flex items-center gap-1 p-1 rounded-full bg-air-recessed dark:bg-dark-air-recessed border border-air-border/60 dark:border-dark-air-border" role="tablist" aria-label="Workspace slots"></div>
-          <button type="button" id="btn-add-slot" aria-label="Create new slot" title="New slot" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-air-recessed dark:bg-dark-air-recessed border border-air-border/60 dark:border-dark-air-border text-air-muted dark:text-dark-air-muted hover:bg-air-surface dark:hover:bg-dark-air-surface hover:text-air-ink dark:hover:text-dark-air-ink transition-colors shrink-0">
+          <button type="button" id="btn-add-slot" aria-label="Create new slot" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-air-recessed dark:bg-dark-air-recessed border border-air-border/60 dark:border-dark-air-border text-air-muted dark:text-dark-air-muted hover:bg-air-surface dark:hover:bg-dark-air-surface hover:text-air-ink dark:hover:text-dark-air-ink transition-colors shrink-0">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-          </button>
-        </div>
-
-        <!-- Top/Bottom Scroll Icon Buttons (matching bottom-right theme trigger style) -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="btn-scroll-top" aria-label="Scroll to top" title="Scroll to top" class="w-10 h-10 rounded-full inline-flex items-center justify-center stitch-glass-trigger text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vertical_align_top</span>
-          </button>
-          <button type="button" id="btn-scroll-bottom" aria-label="Scroll to bottom" title="Scroll to bottom" class="w-10 h-10 rounded-full inline-flex items-center justify-center stitch-glass-trigger text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vertical_align_bottom</span>
           </button>
         </div>
       </div>
@@ -77,6 +72,16 @@
 
         <!-- Lower-Right Theme Switcher -->
         <div class="fixed bottom-5 right-6 z-30 flex flex-col items-end">
+          <!-- 맨 위 / 맨 아래 이동 버튼 (테마 버튼 위에 세로 정렬) -->
+          <div class="flex flex-col gap-2 mb-2">
+          <button type="button" id="btn-scroll-top" aria-label="Scroll to top" class="w-10 h-10 rounded-full inline-flex items-center justify-center stitch-glass-trigger text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vertical_align_top</span>
+          </button>
+          <button type="button" id="btn-scroll-bottom" aria-label="Scroll to bottom" class="w-10 h-10 rounded-full inline-flex items-center justify-center stitch-glass-trigger text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vertical_align_bottom</span>
+          </button>
+          </div>
+
           <!-- Theme Switcher (Light / System / Dark Popover + Circular Trigger) -->
           <div id="theme-switcher-wrap" class="relative">
             <!-- Frosted Popover Menu -->
@@ -105,7 +110,7 @@
             </div>
 
             <!-- Circular Theme Trigger Button -->
-            <button type="button" id="theme-trigger-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Theme mode" title="Theme mode" class="w-10 h-10 rounded-full inline-flex items-center justify-center stitch-glass-trigger text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
+            <button type="button" id="theme-trigger-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Theme mode" class="w-10 h-10 rounded-full inline-flex items-center justify-center stitch-glass-trigger text-air-ink dark:text-dark-air-ink hover:scale-105 active:scale-95 transition-all duration-150">
               <span id="theme-trigger-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
             </button>
           </div>
@@ -117,8 +122,7 @@
     </div>
   </div>
 
+  <script type="module" src="/src/main.js"></script>
   <!-- Cursor-Following Image Filename Tooltip -->
   <div id="img-hover-tooltip" hidden class="pointer-events-none fixed z-50 max-w-[260px] px-2.5 py-1 rounded-md bg-air-ink/85 dark:bg-black/85 text-white text-[11px] font-mono leading-tight truncate shadow-md backdrop-blur-sm"></div>
-
-  <script type="module" src="/src/main.js"></script>
 </body></html>

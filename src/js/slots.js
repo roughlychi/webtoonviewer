@@ -86,7 +86,6 @@ export function renderSlotTabs() {
     switchBtn.type = 'button';
     switchBtn.setAttribute('role', 'tab');
     switchBtn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    switchBtn.title = 'Double-click to rename slot';
     switchBtn.className = 'inline-flex items-center px-1.5 text-[13px] font-medium whitespace-nowrap';
 
     const titleSpan = document.createElement('span');
@@ -105,7 +104,6 @@ export function renderSlotTabs() {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Delete ' + slot.name);
-    closeBtn.title = 'Close slot';
     closeBtn.disabled = getSlots().length <= 1;
     closeBtn.className = 'w-6 h-6 rounded-full inline-flex items-center justify-center text-air-muted dark:text-dark-air-muted hover:bg-air-recessed dark:hover:bg-dark-air-recessed hover:text-air-ink dark:hover:text-dark-air-ink disabled:opacity-25 disabled:pointer-events-none transition-colors';
     closeBtn.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>';

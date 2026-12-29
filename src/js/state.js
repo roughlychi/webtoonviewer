@@ -34,6 +34,14 @@ function releaseImages(columns) {
   });
 }
 
+// key 는 브라우저 저장소에서 이미지를 찾는 이름
+function createImage(blob, name, key, driveId) {
+  return {
+    key: key || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2),
+    src: URL.createObjectURL(blob), alt: name, name: name, file: blob, driveId: driveId
+  };
+}
+
 /* ---- 조회 ---- */
 
 export function getSlots() {
@@ -57,7 +65,7 @@ export function clampColumnCount(n) {
 export function setActiveSlot(slotId) {
   if (activeSlotId === slotId) return;
   activeSlotId = slotId;
-  changeListener();
+  changeListener(true);
 }
 
 export function addSlot() {
@@ -120,7 +128,7 @@ export function setColumnImages(uid, files) {
   if (!column) return false;
   releaseImages([column]);
   column.images = Array.from(files).map(function (file) {
-    return { src: URL.createObjectURL(file), alt: file.name, name: file.name, file: file };
+    return createImage(file, file.name);
   });
   changeListener();
   return true;
@@ -165,7 +173,7 @@ export function serializeState() {
           return {
             uid: column.uid,
             images: column.images.map(function (image) {
-              return { driveId: image.driveId, name: image.name };
+              return { key: image.key, driveId: image.driveId, name: image.name };
             })
           };
         })
@@ -174,9 +182,8 @@ export function serializeState() {
   };
 }
 
-// blobs: driveId -> Blob. 목록에 없는 이미지(드라이브에서 삭제됨)는 건너뛴다
-export function restoreState(data, blobs) {
-  slots.forEach(function (slot) { releaseImages(slot.columns); });
+// findBlob(image) 가 Blob 을 주지 않는 이미지(드라이브에서 삭제됨)는 건너뛴다
+export function restoreState(data, findBlob) {
   const restored = data.slots.map(function (slot) {
     return {
       id: slot.id,
@@ -184,20 +191,14 @@ export function restoreState(data, blobs) {
       columns: slot.columns.map(function (column) {
         return {
           uid: column.uid,
-          images: column.images.filter(function (image) {
-            return blobs.has(image.driveId);
-          }).map(function (image) {
-            return {
-              src: URL.createObjectURL(blobs.get(image.driveId)),
-              alt: image.name,
-              name: image.name,
-              driveId: image.driveId
-            };
+          images: column.images.filter(findBlob).map(function (image) {
+            return createImage(findBlob(image), image.name, image.key, image.driveId);
           })
         };
       })
     };
   });
+  slots.forEach(function (slot) { releaseImages(slot.columns); });
   slots.splice.apply(slots, [0, slots.length].concat(restored));
   nextSlotNum = data.nextSlotNum;
   nextColUid = data.nextColUid;

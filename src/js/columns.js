@@ -35,7 +35,6 @@ function createColumnElement(colData, canDelete) {
   const headerTitleText = getColumnHeaderTitle(colData);
   const headerBar = document.createElement('div');
   headerBar.className = 'col-drag-header min-w-0 inline-flex items-center gap-0 group-hover:gap-1.5 h-7 px-2 rounded-lg text-[11.5px] font-medium text-air-muted dark:text-dark-air-muted group-hover:text-black dark:group-hover:text-white group-hover:bg-air-recessed/45 dark:group-hover:bg-dark-air-recessed/45 cursor-grab active:cursor-grabbing transition-all duration-150';
-  headerBar.title = headerTitleText + ' — Drag to reorder column';
   headerBar.innerHTML =
     '<span class="material-symbols-outlined text-[14px] max-w-0 opacity-0 overflow-hidden group-hover:max-w-[18px] group-hover:opacity-100 transition-all duration-150 shrink-0" aria-hidden="true">drag_indicator</span>' +
     '<span class="col-label-text truncate"></span>';
@@ -48,7 +47,6 @@ function createColumnElement(colData, canDelete) {
   loadBtn.type = 'button';
   loadBtn.className = 'col-load-images-btn w-7 h-7 rounded-full inline-flex items-center justify-center text-black dark:text-white hover:bg-air-recessed/45 dark:hover:bg-dark-air-recessed/45 transition-colors';
   loadBtn.setAttribute('aria-label', 'Load images');
-  loadBtn.title = 'Load images';
   loadBtn.innerHTML = '<span class="material-symbols-outlined text-[17px]" aria-hidden="true">add_photo_alternate</span>';
 
   const delBtn = document.createElement('button');
@@ -56,7 +54,6 @@ function createColumnElement(colData, canDelete) {
   delBtn.disabled = !canDelete;
   delBtn.className = 'col-delete-btn w-7 h-7 rounded-full inline-flex items-center justify-center text-black dark:text-white hover:bg-air-recessed/45 dark:hover:bg-dark-air-recessed/45 disabled:opacity-30 disabled:pointer-events-none transition-colors';
   delBtn.setAttribute('aria-label', 'Delete column');
-  delBtn.title = 'Delete column';
   delBtn.innerHTML = '<span class="material-symbols-outlined text-[17px]" aria-hidden="true">close</span>';
 
   headerActions.appendChild(loadBtn);
