@@ -1,0 +1,116 @@
+html, body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 380, 'GRAD' 0, 'opsz' 20;
+}
+[hidden] { display: none !important; }
+.strip-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.strip-scroll::-webkit-scrollbar-track { background: transparent; }
+.strip-scroll::-webkit-scrollbar-thumb { background: rgba(95, 99, 104, 0.25); border-radius: 9999px; }
+.webtoon-col {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.webtoon-col.is-dragging {
+  position: relative;
+  z-index: 30;
+  transition: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 18px 32px rgba(31, 32, 36, 0.16));
+}
+.stitch-iridescent-pill {
+  background: linear-gradient(135deg, #F5F6FA 0%, #ECEEFF 50%, #E3F1F8 100%);
+  border: 1px solid #D9DFEE;
+  box-shadow: 0 4px 20px rgba(31, 32, 36, 0.06);
+}
+.dark .stitch-iridescent-pill {
+  background: linear-gradient(135deg, #1E2028 0%, #232536 50%, #1D2834 100%);
+  border: 1px solid #323748;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+.stitch-soft-badge {
+  background: linear-gradient(135deg, #EEF2FF 0%, #E4F2FE 100%);
+  border: 1px solid #D5DDF5;
+}
+.dark .stitch-soft-badge {
+  background: linear-gradient(135deg, #222638 0%, #1C2733 100%);
+  border: 1px solid #323A52;
+}
+.stitch-glass-popover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(232, 236, 242, 0.48) 100%);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 18px 42px rgba(15, 17, 21, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+.dark .stitch-glass-popover {
+  background: linear-gradient(145deg, rgba(42, 46, 56, 0.72) 0%, rgba(22, 24, 30, 0.56) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+.stitch-glass-trigger {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(232, 236, 242, 0.52) 100%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(15, 17, 21, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+.dark .stitch-glass-trigger {
+  background: linear-gradient(145deg, rgba(42, 46, 56, 0.74) 0%, rgba(24, 26, 32, 0.58) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+.canvas-hover-glow {
+  background-image:
+    radial-gradient(680px 460px at var(--gx1, -999px) var(--gy1, -999px), rgba(196, 181, 253, 0.16) 0%, transparent 76%),
+    radial-gradient(600px 720px at var(--gx2, -999px) var(--gy2, -999px), rgba(165, 243, 252, 0.13) 0%, transparent 74%),
+    radial-gradient(760px 420px at var(--gx3, -999px) var(--gy3, -999px), rgba(224, 231, 255, 0.16) 0%, transparent 78%);
+  filter: blur(58px);
+}
+.dark .canvas-hover-glow {
+  background-image:
+    radial-gradient(680px 460px at var(--gx1, -999px) var(--gy1, -999px), rgba(129, 140, 248, 0.12) 0%, transparent 76%),
+    radial-gradient(600px 720px at var(--gx2, -999px) var(--gy2, -999px), rgba(56, 189, 248, 0.09) 0%, transparent 74%),
+    radial-gradient(760px 420px at var(--gx3, -999px) var(--gy3, -999px), rgba(167, 139, 250, 0.11) 0%, transparent 78%);
+}
+#slot-active-pill {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.col-header-row {
+  transform: scale(var(--inv-zoom, 1));
+  transform-origin: bottom left;
+  width: calc(100% * var(--effective-zoom, 1));
+  margin-bottom: calc(6px * var(--inv-zoom, 1));
+}
+.webtoon-col:hover .col-header-actions,
+.col-header-row:hover .col-header-actions,
+.col-header-actions:hover,
+.col-header-actions:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---- 기존 inline style 에서 옮겨온 규칙 ---- */
+#fixed-top-bar {
+  transform: scale(var(--inv-browser-zoom, 1));
+  transform-origin: top left;
+  width: calc(100% * var(--browser-zoom, 1));
+}
+.col-strip-stack {
+  height: calc((100dvh - 12.5rem) / var(--grid-zoom, 1));
+  max-height: calc((100dvh - 12.5rem) / var(--grid-zoom, 1));
+}
+.col-empty-content {
+  transform: scale(clamp(0.5, var(--inv-zoom, 1), 1));
+}
